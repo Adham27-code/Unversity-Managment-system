@@ -1,59 +1,68 @@
 # University Management System
 
-نظام إدارة جامعية كامل (Full Stack) مبني بـ PHP + MySQL، بتصميم موحّد لثلاث لوحات تحكم: **Admin**, **Doctor**, **Student**.
+A complete university management system (Full Stack) built with PHP + MySQL, featuring a unified design across three dashboards: **Admin**, **Doctor**, **Student**.
 
-## التثبيت (XAMPP)
+## Installation (XAMPP)
 
-1. انسخي فولدر `university_management` كامل إلى:
+1. Copy the entire `university_management` folder to:
    ```
    C:\xampp\htdocs\university_management
    ```
-2. شغّلي **Apache** و **MySQL** من لوحة تحكم XAMPP.
-3. افتحي **phpMyAdmin**: `http://localhost/phpmyadmin`
-4. اعملي Import لملف `database.sql` (ده هيعمل الداتابيز والجداول وبيانات تجريبية أوتوماتيك).
-5. افتحي المتصفح على:
+2. Start **Apache** and **MySQL** from the XAMPP Control Panel.
+3. Open **phpMyAdmin**: `http://localhost/phpmyadmin`
+4. Import the `database.sql` file (this will automatically create the database, tables, and sample data).
+5. Open your browser at:
    ```
    http://localhost/university_management/
    ```
 
-## حسابات تجريبية (Seed Data)
+## Sample Accounts (Seed Data)
 
-كلمة السر لكل الحسابات التالية: **123456**
+The password for all the following accounts is: **123456**
 
-| الدور | Email | Password |
+| Role | Email | Password |
 |---|---|---|
 | Admin | admin@university.com | 123456 |
 | Doctor | ahmed.samir@university.com | 123456 |
 | Student | mona.khaled@university.com | 123456 |
 
-## هيكل المشروع
+## Project Structure
 
 ```
 university_management/
 ├── config/
-│   └── database.php          # اتصال قاعدة البيانات
+│   └── database.php          # Database connection
 ├── auth/
 │   ├── login.php
 │   ├── register.php
 │   └── logout.php
 ├── admin/
-│   ├── dashboard.php         # إحصائيات عامة
-│   ├── students.php          # CRUD للطلاب
-│   ├── doctors.php           # CRUD للدكاترة
-│   ├── courses.php           # CRUD للكورسات + تعيين دكتور
-│   └── departments.php       # CRUD للأقسام
+│   ├── dashboard.php         # General statistics
+│   ├── students.php          # Student CRUD
+│   ├── doctors.php           # Doctor CRUD
+│   ├── courses.php           # Course CRUD + doctor assignment
+│   └── departments.php       # Department CRUD
 ├── doctor/
 │   ├── dashboard.php
-│   ├── courses.php           # الكورسات اللي بيدرّسها
-│   ├── grades.php            # رصد درجات الطلاب
+│   ├── courses.php           # Courses taught by the doctor
+│   ├── grades.php            # Record student grades
 │   └── profile.php
 ├── student/
 │   ├── dashboard.php
-│   ├── courses.php           # تصفح والتسجيل في كورسات
-│   ├── my_courses.php        # الكورسات المسجّل فيها
-│   ├── grades.php            # الدرجات + GPA
+│   ├── courses.php           # Browse and enroll in courses
+│   ├── my_courses.php        # Enrolled courses
+│   ├── grades.php            # Grades + GPA
 │   └── profile.php
-├── assets/css/style.css      # التصميم الموحّد لكل الصفحات
+├── assets/css/style.css      # Unified design for all pages
 ├── database.sql
-└── index.php                 # يوجّه حسب الـ role تلقائيًا
+└── index.php                 # Redirects automatically based on the role
 ```
+
+## Important Notes
+
+- All pages use **Prepared Statements** to prevent SQL Injection.
+- Passwords are stored securely using `password_hash()` (bcrypt).
+- Every page verifies the Session and Role before allowing access.
+- The entire design is kept in one file (`assets/css/style.css`) so any styling change applies to all pages at once, instead of repeating the same CSS in every file.
+- In the admin `courses.php`, you can leave the "Doctor" field empty and the course will remain "Unassigned" until you assign a doctor to it.
+
