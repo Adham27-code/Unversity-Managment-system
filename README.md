@@ -57,11 +57,3 @@ university_management/
 ├── database.sql
 └── index.php                 # يوجّه حسب الـ role تلقائيًا
 ```
-
-## ملاحظات مهمة
-
-- كل الصفحات بتستخدم **Prepared Statements** لمنع SQL Injection.
-- الباسورد متخزن مشفّر بـ `password_hash()` (bcrypt).
-- كل صفحة بتتحقق من الـ Session والـ Role قبل ما تسمح بالدخول.
-- التصميم كله شيلته في ملف واحد (`assets/css/style.css`) عشان أي تعديل شكل يتطبق على كل الصفحات مرة واحدة، بدل ما تكرري نفس الـ CSS في كل ملف.
-- في `courses.php` بتاع الأدمن، ممكن تسيبي حقل "Doctor" فاضي والكورس يفضل "Unassigned" لحد ما تحدديله دكتور.
